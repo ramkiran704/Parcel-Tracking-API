@@ -4,7 +4,9 @@ app.use(express.json());
 
 const customerRoutes =require('./routes/customerRoutes');
 const parcelRoutes=require('./routes/parcelRoutes');
+const deliveryAgentRoutes=require('./routes/deliveryAgentRoutes');
 
+app.use('/api/delivery-agents', deliveryAgentRoutes);
 app.use('/api/customers', customerRoutes);
 app.use('/api/parcels', parcelRoutes);
 
