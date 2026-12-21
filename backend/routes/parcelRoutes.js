@@ -4,7 +4,7 @@ const parcelRouter=express.Router();
 
 parcelRouter.post('/',async(req,res)=>{
     const {customerId,senderAddress,receiverAddress,weight}=req.body;
-    if (!customerId || !senderAddress || !receiverAddress|| !weight){
+    if (!customerId||!senderAddress||!receiverAddress||!weight){
         return res.status(400).json({
             message: "Insufficient Data"
         });    
@@ -40,10 +40,8 @@ parcelRouter.get('/:id', async(req, res)=>{
         });
     }
 });
-
 parcelRouter.get('/',async(req,res)=>{
     const parcels=await readdata('parcels.json');
     return res.status(200).json(parcels);
 });
-
 module.exports=parcelRouter;

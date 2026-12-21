@@ -3,8 +3,8 @@ const customerRouter=express.Router();
 const {readdata,writedata}=require('../utils/fileHandler');
 customerRouter.get('/:id', async(req, res)=>{
     const customers=await readdata('customers.json');
-    let customerId = parseInt(req.params.id);
-    const customer =customers.find(function(c){
+    let customerId=parseInt(req.params.id);
+    const customer=customers.find(function(c){
         return c.customerId===customerId;
     });
     if(customer){
@@ -16,10 +16,9 @@ customerRouter.get('/:id', async(req, res)=>{
         });
     }
 });
-
 customerRouter.post('/',async(req,res)=>{
     const {name,phone,email}=req.body;
-    if (!name || !phone || !email){
+    if (!name||!phone||!email){
         return res.status(400).json({
             message: "Insufficient Data"
         });    

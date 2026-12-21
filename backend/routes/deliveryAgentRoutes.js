@@ -18,11 +18,9 @@ catch(error){
     next(error);
 }
 });
-
-
 router.get('/',async(req,res,next)=>{
     try{
-        const agents= await readdata('deliveryagents.json');
+        const agents=await readdata('deliveryagents.json');
         const status=req.query.status;
     if(status){
         const aa=agents.filter(agent=>agent.availabilityStatus===status);
@@ -33,5 +31,4 @@ router.get('/',async(req,res,next)=>{
 catch(error){
     next(error);
 }});
-
 module.exports=router;
