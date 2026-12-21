@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "customerId": 847309,
+    "name": "Sam",
+    "phone": "1234567890",
+    "email": "ram@gmail.com"
+  }
+]

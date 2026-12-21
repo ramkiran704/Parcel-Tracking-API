@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "parcelId": 55936843,
+    "customerId": 847309,
+    "senderAddress": "Thrissur",
+    "receiverAddress": "Kochi",
+    "weight": 2.5,
+    "shipmentStatus": "Booked"
+  }
+]

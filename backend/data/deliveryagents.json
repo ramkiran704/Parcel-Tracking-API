@@ -12,5 +12,12 @@
     "phone": "9876543211",
     "serviceArea": "Kochi",
     "availabilityStatus": "Available"
+  },
+  {
+    "agentId": 3,
+    "name": "Sammy",
+    "phone": "9456789012",
+    "serviceArea": "Kollam",
+    "availabilityStatus": "Available"
   }
 ]
