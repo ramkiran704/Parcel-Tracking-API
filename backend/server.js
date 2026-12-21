@@ -14,6 +14,7 @@ app.use('/api/customers', customerRoutes);
 app.use('/api/parcels', parcelRoutes);
 app.use('/api/shipments', shipmentRoutes);
 app.use('/api', trackingRoutes);
+
 app.listen(5000,()=>{
     console.log("Parcel Shipment & Tracking API Running on 5000");
 });
