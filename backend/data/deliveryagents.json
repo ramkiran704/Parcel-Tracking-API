@@ -4,13 +4,13 @@
     "name": "Rahul",
     "phone": "9876543210",
     "serviceArea": "Kochi",
-    "availabilityStatus": "Assigned"
+    "availabilityStatus": "Available"
   },
   {
     "agentId": 2,
     "name": "Arun",
     "phone": "9876543211",
     "serviceArea": "Kochi",
-    "availabilityStatus": "Assigned"
+    "availabilityStatus": "Available"
   }
 ]

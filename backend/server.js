@@ -1,4 +1,3 @@
-
 const express=require('express');
 const app=express();
 app.use(express.json());
@@ -15,8 +14,11 @@ app.use('/api/parcels', parcelRoutes);
 app.use('/api/shipments', shipmentRoutes);
 app.use('/api', trackingRoutes);
 
+app.use((err, req, res, next) => {
+    console.log(err.message);
+    res.status(err.status || 500).json({ message: err.message });
+});
+
 app.listen(5000,()=>{
     console.log("Parcel Shipment & Tracking API Running on 5000");
 });
-
-
