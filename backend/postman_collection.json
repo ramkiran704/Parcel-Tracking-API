@@ -1,0 +1,355 @@
+{
+  "info": {
+    "name": "Parcel API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/customers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Anu\",\"phone\":\"9876500000\",\"email\":\"anu@example.com\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('customerId', pm.response.json().customerId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create parcel",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/parcels",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"customerId\":{{customerId}},\"senderAddress\":\"Kochi\",\"receiverAddress\":\"Chennai\",\"weight\":2.5}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('parcelId', pm.response.json().parcelId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create delivery agent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/delivery-agents",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Rahul\",\"phone\":\"9876543210\",\"serviceArea\":\"Kochi\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('agentId', pm.response.json().agent.agentId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create shipment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/shipments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"parcelId\":{{parcelId}},\"expectedDeliveryDate\":\"2030-01-31\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('shipmentId', pm.response.json().data.shipmentId);pm.collectionVariables.set('trackingNumber', pm.response.json().data.trackingNumber);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Assign agent",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/shipments/{{shipmentId}}/assign-agent",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"agentId\":{{agentId}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create second parcel",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/parcels",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"customerId\":{{customerId}},\"senderAddress\":\"Kochi\",\"receiverAddress\":\"Pune\",\"weight\":1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('parcel2', pm.response.json().parcelId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create second shipment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/shipments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"parcelId\":{{parcel2}},\"expectedDeliveryDate\":\"2020-01-01\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 201', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('shipment2', pm.response.json().data.shipmentId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject unavailable agent",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/shipments/{{shipment2}}/assign-agent",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"agentId\":{{agentId}}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dispatch event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/tracking-events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"shipmentId\":{{shipmentId}},\"status\":\"Dispatched\",\"location\":\"Kochi hub\",\"remarks\":\"Dispatched\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 201', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delivery event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/tracking-events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"shipmentId\":{{shipmentId}},\"status\":\"Delivered\",\"location\":\"Chennai\",\"remarks\":\"Delivered\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 201', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Track by number",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/shipments/track/{{trackingNumber}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('delivered with history', () => { const b = pm.response.json(); pm.expect(b.shipment.status).to.eql('Delivered'); pm.expect(b.history.length).to.eql(2); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject change after delivery",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/shipments/{{shipmentId}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"In Transit\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 400', () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delayed shipments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/shipments?status=Delayed"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('status 200', () => pm.response.to.have.status(200));",
+              "pm.test('has delayed shipment', () => pm.expect(pm.response.json().length).to.be.above(0));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
