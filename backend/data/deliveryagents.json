@@ -1,0 +1,16 @@
+[
+  {
+    "agentId": 1,
+    "name": "Rahul",
+    "phone": "9876543210",
+    "serviceArea": "Kochi",
+    "availabilityStatus": "Assigned"
+  },
+  {
+    "agentId": 2,
+    "name": "Arun",
+    "phone": "9876543211",
+    "serviceArea": "Kochi",
+    "availabilityStatus": "Assigned"
+  }
+]
