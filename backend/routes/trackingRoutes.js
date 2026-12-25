@@ -121,11 +121,11 @@ router.post('/tracking-events', async (req, res)=>{
     if(!canChange(shipment.status,status)){
         return res.status(400).json({message:"Invalid status change"});
     }
-    const event = await updateStatus(saved,shipment,status,location,remarks);
-    res.status(201).json({ message: "Tracking event created successfully", event: event });
+    const event=await updateStatus(saved,shipment,status,location,remarks);
+    res.status(201).json({message: "Tracking event created successfully", event: event });
 });
 
-router.get('/tracking-events/shipment/:shipmentId', async(req,res)=>{
+router.get('/tracking-events/shipment/:shipmentId',async(req,res)=>{
 
     const shipmentId=Number(req.params.shipmentId);
     const shipments=await readdata('shipments.json');
