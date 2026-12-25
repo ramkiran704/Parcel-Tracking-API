@@ -6,5 +6,21 @@
     "location": "Kochi",
     "remarks": "Parcel dispatched from warehouse",
     "eventTime": "2026-12-21T07:40:47.588Z"
+  },
+  {
+    "eventId": 2,
+    "shipmentId": 502,
+    "status": "Dispatched",
+    "location": "Thrissur Sorting Center",
+    "remarks": "Parcel dispatched from warehouse",
+    "eventTime": "2026-12-25T03:28:23.063Z"
+  },
+  {
+    "eventId": 3,
+    "shipmentId": 502,
+    "status": "Delivered",
+    "location": "Kochi",
+    "remarks": "Parcel successfully delivered to customer",
+    "eventTime": "2026-12-25T03:30:03.924Z"
   }
 ]
