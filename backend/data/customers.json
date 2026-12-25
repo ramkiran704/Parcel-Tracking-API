@@ -4,5 +4,11 @@
     "name": "Sam",
     "phone": "1234567890",
     "email": "ram@gmail.com"
+  },
+  {
+    "customerId": 522882,
+    "name": "Anand",
+    "phone": "9876543212",
+    "email": "anand@gmail.com"
   }
 ]
